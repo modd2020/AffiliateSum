@@ -83,6 +83,16 @@ legend{font-size:14px;font-weight:700;padding:0 6px}
 .st-pending{color:#b26a00}.st-confirmed{color:#1a8a3a}.st-cancelled{color:#c0262d;text-decoration:line-through}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
+.yt{margin-top:16px}
+.yt .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.yt .hd h2{margin:0;display:flex;align-items:center;gap:10px}
+.yt .hd img{width:32px;height:32px;border-radius:50%}
+.yt .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.yt .nums div{background:var(--card);border-radius:12px;padding:12px}
+.yt .nums b{display:block;font-size:24px;line-height:1.1}
+.yt .days{display:flex;align-items:flex-end;gap:2px;height:110px;margin:14px 0 4px}
+.yt .days i{flex:1;background:var(--youtube);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.yt .dl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -109,6 +119,7 @@ pre,.scroll{overflow-x:auto}
       <button class="pri" data-new="income">+ บันทึกรายได้</button>
     </div>
     <div class="grid kpis" id="kpis"></div>
+    <div class="panel yt" id="yt"></div>
     <div class="grid two">
       <div class="panel"><h2>รายได้แยกตามแพลตฟอร์ม</h2><div id="byplat"></div></div>
       <div class="panel goal"><h2>เป้าหมายเดือนนี้</h2><div id="goal"></div></div>
@@ -382,6 +393,58 @@ document.addEventListener('click',async e=>{
 $('#p-q').addEventListener('input',renderProds);
 ['#i-month','#i-plat'].forEach(s=>$(s).addEventListener('change',renderIncome));
 $('#d-month').addEventListener('change',renderDash);
+
+/* ---------- YouTube (via your own Cloudflare Worker; secrets stay on the Worker) ---------- */
+const YTK='affiliatesum.yt';
+const ytCfg=()=>{try{return JSON.parse(localStorage.getItem(YTK))||{}}catch(e){return {}}};
+const YT={data:null,err:'',loading:false};
+const num=n=>n==null?'ซ่อนอยู่':Math.round(n).toLocaleString('th-TH');
+async function loadYT(fresh){
+  const c=ytCfg();if(!c.url||!c.key){renderYT();return}
+  YT.loading=true;YT.err='';renderYT();
+  try{const r=await fetch(c.url.replace(/\/+$/,'')+'/api/youtube?days=28'+(fresh?'&fresh=1':''),{headers:{'x-dash-key':c.key}});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){YT.err=j.error==='bad_key'?'รหัส key ไม่ตรงกับที่ตั้งใน Worker':j.error==='not_connected'||j.error==='reconnect'?'need_connect':(j.message||'HTTP '+r.status);YT.data=null}
+    else YT.data=j}
+  catch(e){console.error(e);YT.err='ติดต่อ Worker ไม่ได้ เช็กลิงก์ Worker อีกครั้ง'}
+  YT.loading=false;renderYT();
+}
+function renderYT(){
+  const el=$('#yt');if(!el)return;const c=ytCfg(),d=YT.data;
+  const setBtn='<button class="sm" data-yt="setup">ตั้งค่า</button>';
+  if(!c.url||!c.key){el.innerHTML=`<div class="hd"><h2>YouTube</h2>${setBtn}</div><p class="note">ยังไม่ได้เชื่อมช่อง YouTube ทำตามคู่มือใน README ของ repo (หัวข้อ "เชื่อม YouTube") แล้วกด "ตั้งค่า" เพื่อใส่ลิงก์ Worker กับรหัส key</p>`;return}
+  if(YT.err==='need_connect'){el.innerHTML=`<div class="hd"><h2>YouTube</h2><span>${setBtn}</span></div><p>Worker พร้อมแล้ว แต่ยังไม่ได้อนุญาตให้อ่านข้อมูลช่อง (หรือสิทธิ์หมดอายุ)</p><div class="acts"><button class="pri" data-yt="connect">เชื่อมต่อช่อง YouTube</button><button class="sm" data-yt="refresh">ลองใหม่</button></div>`;return}
+  if(!d){el.innerHTML=`<div class="hd"><h2>YouTube</h2><span>${setBtn}</span></div><p class="note">${YT.loading?'กำลังโหลดข้อมูล YouTube…':esc(YT.err||'')}</p>${YT.loading?'':'<div class="acts"><button class="sm" data-yt="refresh">ลองใหม่</button></div>'}`;return}
+  const t=d.totals,mx=Math.max(1,...d.daily.map(r=>r.views));
+  const dl=s=>{const [y,m,dd]=s.split('-');return +dd+'/'+ +m};
+  el.innerHTML=`<div class="hd"><h2>${d.channel.thumbnail?`<img src="${esc(safeUrl(d.channel.thumbnail))}" alt="">`:''}YouTube · ${esc(d.channel.title)}</h2>
+    <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-yt="refresh">${YT.loading?'กำลังโหลด…':'รีเฟรช'}</button>${setBtn}</span></div>
+  <div class="nums">
+    <div><span class="note">ยอดวิว ${d.range.days} วัน</span><b>${num(t.views)}</b></div>
+    <div><span class="note">ผู้ติดตาม</span><b>${num(d.channel.subscribers)}</b><span class="note">${t.subs>=0?'+':''}${num(t.subs)} ใน ${d.range.days} วัน</span></div>
+    <div><span class="note">เวลาดู (ชั่วโมง)</span><b>${num(t.minutes/60)}</b></div>
+    <div><span class="note">รายได้ YouTube ${d.range.days} วัน</span><b>${t.revenue==null?'–':esc(baht(t.revenue))}</b></div>
+  </div>
+  <div class="days" aria-label="ยอดวิวรายวัน">${d.daily.map(r=>`<i style="height:${r.views/mx*100}%" title="${esc(dl(r.day)+': '+num(r.views)+' วิว')}"></i>`).join('')}</div>
+  ${d.daily.length?`<div class="dl"><span>${esc(dl(d.daily[0].day))}</span><span>ยอดวิวรายวัน</span><span>${esc(dl(d.daily[d.daily.length-1].day))}</span></div>`:'<p class="note">ยังไม่มียอดวิวในช่วงนี้</p>'}
+  ${d.top?.length?`<h3 style="font-size:16px;margin:16px 0 4px">คลิปยอดวิวสูงสุด ${d.range.days} วัน</h3>`+d.top.map(v=>`<div class="bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(v.title)}"><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></span><span class="t"><i style="width:${v.views/d.top[0].views*100}%;background:var(--youtube)"></i></span><b>${num(v.views)}</b></div>`).join(''):''}
+  <p class="note">${d.revenueNote?esc(d.revenueNote)+' · ':''}ข้อมูล YouTube ช้ากว่าจริงราว 1–2 วัน · อัปเดต ${esc(new Date(d.fetchedAt).toLocaleString('th-TH'))}</p>`;
+}
+function openYTSetup(){const c=ytCfg();
+  openDlg(`<h2>ตั้งค่า YouTube</h2><p class="note">ใส่ลิงก์ Worker และรหัส key ที่ตั้งไว้ใน Cloudflare (ดูขั้นตอนใน README) ค่าทั้งสองเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+  <div><label for="f-yu">ลิงก์ Worker</label><input id="f-yu" name="url" type="url" placeholder="https://affiliatesum-youtube.xxx.workers.dev" value="${esc(c.url)}"></div>
+  <div><label for="f-yk">รหัส key (DASH_KEY)</label><input id="f-yk" name="key" type="password" autocomplete="off" value="${esc(c.key)}"></div>`,
+  async fd=>{const url=fv(fd,'url').trim(),key=fv(fd,'key').trim();
+    if(url&&!/^https:\/\//i.test(url)){toast('ลิงก์ต้องขึ้นต้นด้วย https://');return false}
+    if(url&&key)localStorage.setItem(YTK,JSON.stringify({url,key}));else localStorage.removeItem(YTK);
+    YT.data=null;YT.err='';loadYT(false);return true});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const a=b.dataset.yt;
+  if(a==='setup')openYTSetup();
+  else if(a==='refresh')loadYT(true);
+  else if(a==='connect'){const c=ytCfg();window.open(c.url.replace(/\/+$/,'')+'/auth/start?key='+encodeURIComponent(c.key),'_blank','noopener')}});
+addEventListener('focus',()=>{if(YT.err==='need_connect')loadYT(true)});
+loadYT(false);
 
 /* ---------- local fallback: same API as the claude.ai db, stored in localStorage ---------- */
 function localDb(){

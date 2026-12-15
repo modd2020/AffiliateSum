@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังคลิปและรายได้ affiliate</title>
+<meta name="claude:search" content="A personal affiliate hub for short-video creators. Keep a library of clips stored as Google Drive links, a list of products with Shopee, Lazada and TikTok Shop affiliate links, and a log of commission income. A dashboard shows total income, income per platform, weekly trend and the best-earning clips and products. Works like a small CRM or income tracker on phone and desktop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6670,#9aa5b0);--line:light-dark(#e3e7eb,#2a3138);--card:light-dark(#f6f7f9,#171c22);--hl:#ffd84a;--hlink:#101418;--acc:light-dark(#1d5fd1,#7fb0ff);
+--shopee:#ee4d2d;--lazada:#2b2f8f;--youtube:#e00022;--tiktok:light-dark(#111111,#e8e8e8);--other:#7a8590}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(24px,4vw,34px);font-weight:700}
+h2{font-size:20px;font-weight:700;margin-bottom:12px}
+a{color:var(--acc)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 0}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:500;min-height:44px}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{padding:20px 0 60px}
+section.view{display:none}section.view.on{display:block}
+button,.btn{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.del{color:#c0262d}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi{padding:18px;border-radius:14px;background:var(--card)}
+.kpi.big{background:var(--hl);color:var(--hlink)}
+.kpi .v{font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1.05;margin-top:4px}
+.kpi .s{font-size:14px;opacity:.75}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:16px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:7px}
+.weeks{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:8px}
+.weeks div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mut)}
+.weeks b{display:block;width:100%;background:var(--ink);border-radius:5px 5px 0 0;min-height:2px}
+.weeks div.cur b{background:var(--hl)}
+.goal .t{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.goal .t i{display:block;height:100%;background:var(--hl)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.toolbar input,.toolbar select{width:auto;flex:1 1 180px}
+.list{display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.item .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.item .ti{font-weight:700;font-size:17px}
+.meta{font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.chip.on{color:#fff;border-color:transparent}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.note{font-size:14px;color:var(--mut)}
+.banner{padding:12px 16px;border-radius:12px;background:var(--card);margin-bottom:16px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.num,th.num{text-align:end;white-space:nowrap}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{padding:20px;display:grid;gap:14px;max-height:85vh;overflow:auto}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:10px}
+legend{font-size:14px;font-weight:700;padding:0 6px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:15px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0;min-height:40px}
+.checks input{width:auto;min-height:0}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:50;font-size:15px;align-items:center;gap:12px}
+#toast button{min-height:32px;padding:2px 10px;background:transparent;color:var(--bg);border-color:var(--bg)}
+.st-pending{color:#b26a00}.st-confirmed{color:#1a8a3a}.st-cancelled{color:#c0262d;text-decoration:line-through}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
+.yt{margin-top:16px}
+.yt .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.yt .hd h2{margin:0;display:flex;align-items:center;gap:10px}
+.yt .hd img{width:32px;height:32px;border-radius:50%}
+.yt .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.yt .nums div{background:var(--card);border-radius:12px;padding:12px}
+.yt .nums b{display:block;font-size:24px;line-height:1.1}
+.yt .days{display:flex;align-items:flex-end;gap:2px;height:110px;margin:14px 0 4px}
+.yt .days i{flex:1;background:var(--youtube);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.yt .dl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><h1>คลังคลิปและรายได้ affiliate</h1><span class="note" id="sync">กำลังเชื่อมต่อข้อมูล…</span></div>
+    <nav>
+      <a href="#dashboard" data-v="dashboard">รายได้รวม</a>
+      <a href="#clips" data-v="clips">คลังคลิป</a>
+      <a href="#products" data-v="products">ลิงก์สินค้า</a>
+      <a href="#income" data-v="income">บันทึกรายได้</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="offline" class="banner" hidden>โหมดเก็บข้อมูลในเครื่อง: ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น ไม่ซิงก์ข้ามอุปกรณ์ กดสำรองข้อมูลเป็นไฟล์ไว้บ่อยๆ แล้วนำไปกู้คืนบนเครื่องอื่นได้
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="sm" id="bk-out">สำรองข้อมูล (ดาวน์โหลดไฟล์)</button><button type="button" class="sm" id="bk-in">กู้คืนจากไฟล์</button><input type="file" id="bk-file" accept="application/json,.json" hidden></div></div>
+
+  <section class="view" id="v-dashboard">
+    <div class="toolbar">
+      <select id="d-month" aria-label="เลือกเดือน"></select>
+      <button class="pri" data-new="income">+ บันทึกรายได้</button>
+    </div>
+    <div class="grid kpis" id="kpis"></div>
+    <div class="panel yt" id="yt"></div>
+    <div class="grid two">
+      <div class="panel"><h2>รายได้แยกตามแพลตฟอร์ม</h2><div id="byplat"></div></div>
+      <div class="panel goal"><h2>เป้าหมายเดือนนี้</h2><div id="goal"></div></div>
+      <div class="panel"><h2>รายได้ 8 สัปดาห์ล่าสุด</h2><div class="weeks" id="weeks"></div></div>
+      <div class="panel"><h2>คลิปที่ทำเงินสูงสุด</h2><div id="topclips"></div></div>
+      <div class="panel"><h2>สินค้าที่ทำเงินสูงสุด</h2><div id="topprods"></div></div>
+      <div class="panel"><h2>สถานะคลิป</h2><div id="clipstat"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-clips">
+    <div class="toolbar">
+      <input id="c-q" type="search" placeholder="ค้นหาชื่อคลิป หมวด หรือโน้ต" aria-label="ค้นหาคลิป">
+      <select id="c-f" aria-label="กรองตามแพลตฟอร์ม"><option value="">ทุกสถานะ</option></select>
+      <button class="pri" data-new="clip">+ เพิ่มคลิป</button>
+    </div>
+    <p class="note">เก็บไฟล์คลิปไว้ใน Google Drive แล้ววางลิงก์ไว้ที่นี่ เปิดดูได้ทั้งคอมและมือถือ</p>
+    <div class="list" id="cliplist"></div>
+  </section>
+
+  <section class="view" id="v-products">
+    <div class="toolbar">
+      <input id="p-q" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า">
+      <button class="pri" data-new="product">+ เพิ่มสินค้า</button>
+    </div>
+    <div class="list" id="prodlist"></div>
+  </section>
+
+  <section class="view" id="v-income">
+    <div class="toolbar">
+      <select id="i-month" aria-label="เลือกเดือน"></select>
+      <select id="i-plat" aria-label="แพลตฟอร์ม"><option value="">ทุกแพลตฟอร์ม</option></select>
+      <button class="pri" data-new="income">+ บันทึกรายได้</button>
+    </div>
+    <p class="note">กรอกยอดจากหลังบ้าน Shopee / Lazada / YouTube ได้ทั้งรายวันหรือรายสัปดาห์ ผูกกับคลิปหรือสินค้าได้ถ้ารู้ว่ามาจากตัวไหน</p>
+    <div id="inctable"></div>
+  </section>
+</main>
+
+<dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
+<div id="toast" role="status"><span id="toastmsg"></span><button type="button" id="undo" hidden>เลิกทำ</button></div>
+
+<script>
+{
+const PLATS=[
+ {k:'shopee',n:'Shopee',c:'var(--shopee)'},
+ {k:'lazada',n:'Lazada',c:'var(--lazada)'},
+ {k:'youtube',n:'YouTube',c:'var(--youtube)'},
+ {k:'tiktok',n:'TikTok',c:'var(--tiktok)'},
+ {k:'other',n:'อื่นๆ',c:'var(--other)'}];
+const POST_PLATS=PLATS.filter(p=>p.k!=='other');
+const PN=Object.fromEntries(PLATS.map(p=>[p.k,p]));
+const STATUS={pending:'รอยืนยัน',confirmed:'ยืนยันแล้ว',cancelled:'ถูกยกเลิก'};
+const S={clips:[],products:[],income:[],settings:{goal:3000},ready:false};
+let db=null;
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const ym=s=>String(s||'').slice(0,7);
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const baht=n=>'฿'+(Math.round((+n||0)*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const monthLabel=k=>{const [y,m]=k.split('-').map(Number);return TH_M[m-1]+' '+(y+543)};
+const dLabel=s=>{if(!s)return'';const d=parseD(s);return d.getDate()+' '+TH_M[d.getMonth()]+' '+String(d.getFullYear()+543).slice(2)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const amt=r=>r.status==='cancelled'?0:(+r.amount||0);
+
+/* ---------- toast + undo ---------- */
+let toastT,undoFn=null;
+function toast(msg,undo){$('#toastmsg').textContent=msg;undoFn=undo||null;$('#undo').hidden=!undo;const t=$('#toast');t.style.display='flex';clearTimeout(toastT);toastT=setTimeout(()=>{t.style.display='none';undoFn=null},undo?7000:2500)}
+$('#undo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').style.display='none'});
+
+/* ---------- data ---------- */
+const COLS={clips:'clips',products:'products',income:'income'};
+async function save(col,item){
+  if(!db){toast('ยังไม่ได้เชื่อมต่อฐานข้อมูล');return false}
+  try{const {id,...data}=item;data.updatedAt=Date.now();await db.doc(col+'/'+id).set(data);return true}
+  catch(e){console.error(e);toast('บันทึกไม่สำเร็จ ลองอีกครั้ง');return false}
+}
+async function remove(col,item){
+  if(!db)return;
+  try{await db.doc(col+'/'+item.id).delete();toast('ลบแล้ว',()=>save(col,item))}
+  catch(e){console.error(e);toast('ลบไม่สำเร็จ')}
+}
+function subscribe(){
+  const got={};let timer=setTimeout(()=>{if(!S.ready){$('#sync').textContent='โหลดข้อมูลช้ากว่าปกติ…'}},10000);
+  for(const [key,col] of Object.entries(COLS)){
+    db.collection(col).onSnapshot(snap=>{
+      S[key]=snap.docs.map(d=>({id:d.id,...d.data()}));
+      got[key]=true;
+      if(Object.keys(got).length===3&&!S.ready){S.ready=true;clearTimeout(timer)}
+      $('#sync').textContent=db.exportAll?'เก็บข้อมูลในเครื่องนี้':'ข้อมูลซิงก์ทุกอุปกรณ์แล้ว';
+      render();
+    },err=>{console.error(err);$('#sync').textContent='เชื่อมต่อข้อมูลไม่ได้';clearTimeout(timer)});
+  }
+  db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.settings={...S.settings,...s.data()}}render()},e=>console.error(e));
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['dashboard','clips','products','income'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'dashboard';
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));}
+addEventListener('hashchange',route);
+
+/* ---------- month selects ---------- */
+function months(){const set=new Set([ym(today())]);S.income.forEach(r=>r.date&&set.add(ym(r.date)));return [...set].sort().reverse()}
+function fillMonths(sel,withAll){const cur=sel.value;const ms=months();
+  sel.innerHTML=(withAll?'<option value="all">ทุกเดือน</option>':'')+ms.map(m=>`<option value="${esc(m)}">${esc(monthLabel(m))}</option>`).join('');
+  sel.value=cur&&[...sel.options].some(o=>o.value===cur)?cur:ms[0];}
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+  fillMonths($('#d-month'),false);
+  const m=$('#d-month').value, isCur=m===ym(today());
+  const inM=S.income.filter(r=>ym(r.date)===m);
+  const sum=a=>a.reduce((t,r)=>t+amt(r),0);
+  const conf=sum(inM.filter(r=>r.status==='confirmed')), pend=sum(inM.filter(r=>(r.status||'pending')==='pending'));
+  const tday=sum(S.income.filter(r=>r.date===today()));
+  const all=sum(S.income);
+  $('#kpis').innerHTML=[
+    {c:'big',l:'รายได้ '+monthLabel(m),v:baht(conf+pend),s:'ยืนยันแล้ว '+baht(conf)+' · รอยืนยัน '+baht(pend)},
+    {l:isCur?'วันนี้':'เฉลี่ยต่อวัน',v:isCur?baht(tday):baht((conf+pend)/new Date(+m.slice(0,4),+m.slice(5),0).getDate()),s:isCur?'ยอดที่บันทึกวันนี้':'ของเดือนที่เลือก'},
+    {l:'รายได้ทั้งหมด',v:baht(all),s:'ตั้งแต่เริ่มบันทึก ไม่รวมที่ถูกยกเลิก'},
+    {l:'คลิปทั้งหมด',v:S.clips.length.toLocaleString('th-TH'),s:'สินค้า '+S.products.length+' รายการ'}
+  ].map(k=>`<div class="kpi ${k.c||''}"><div class="s">${esc(k.l)}</div><div class="v">${esc(k.v)}</div><div class="s">${esc(k.s)}</div></div>`).join('');
+
+  const per=PLATS.map(p=>({...p,v:sum(inM.filter(r=>r.platform===p.k))})).filter(p=>p.v>0||p.k!=='other');
+  const mx=Math.max(1,...per.map(p=>p.v));
+  $('#byplat').innerHTML=inM.length?per.map(p=>`<div class="bar"><span>${esc(p.n)}</span><span class="t"><i style="width:${p.v/mx*100}%;background:${p.c}"></i></span><b>${esc(baht(p.v))}</b></div>`).join(''):'<p class="note">ยังไม่มีรายได้ในเดือนนี้ กด "บันทึกรายได้" เพื่อเริ่ม</p>';
+
+  const goal=+S.settings.goal||0, got=conf+pend, pct=goal?Math.min(100,got/goal*100):0;
+  $('#goal').innerHTML=`<div style="font-size:28px;font-weight:700">${esc(baht(got))} <span class="note">จาก ${esc(baht(goal))}</span></div><div class="t"><i style="width:${pct}%"></i></div><div class="note">${goal?Math.round(got/goal*100)+'% ของเป้า':'ยังไม่ได้ตั้งเป้า'}</div><div class="acts"><button class="sm" id="setgoal">ตั้งเป้ารายเดือน</button></div>`;
+  $('#setgoal').addEventListener('click',openGoal);
+
+  const now=new Date();const day=(now.getDay()+6)%7;const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-day);
+  const wk=[];for(let i=7;i>=0;i--){const s=new Date(mon);s.setDate(mon.getDate()-i*7);const e=new Date(s);e.setDate(s.getDate()+7);wk.push({s,e,v:sum(S.income.filter(r=>{const d=parseD(r.date);return d>=s&&d<e}))})}
+  const wm=Math.max(1,...wk.map(w=>w.v));
+  $('#weeks').innerHTML=wk.map((w,i)=>`<div class="${i===7?'cur':''}" title="${esc(baht(w.v))}"><span>${w.v?esc(Math.round(w.v).toLocaleString('th-TH')):''}</span><b style="height:${w.v/wm*100}%"></b><span>${w.s.getDate()}/${w.s.getMonth()+1}</span></div>`).join('');
+
+  const top=(key,list,name)=>{const t={};S.income.forEach(r=>{if(r[key])t[r[key]]=(t[r[key]]||0)+amt(r)});
+    const rows=Object.entries(t).map(([id,v])=>({it:list.find(x=>x.id===id),v})).filter(r=>r.it&&r.v>0).sort((a,b)=>b.v-a.v).slice(0,5);
+    if(!rows.length)return '<p class="note">ผูกรายได้กับ'+name+'ตอนบันทึก เพื่อดูว่าตัวไหนทำเงิน</p>';
+    const m2=rows[0].v;return rows.map(r=>`<div class="bar"><span title="${esc(r.it.title||r.it.name)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.it.title||r.it.name)}</span><span class="t"><i style="width:${r.v/m2*100}%;background:var(--ink)"></i></span><b>${esc(baht(r.v))}</b></div>`).join('')};
+  $('#topclips').innerHTML=top('clipId',S.clips,'คลิป');
+  $('#topprods').innerHTML=top('productId',S.products,'สินค้า');
+
+  $('#clipstat').innerHTML=S.clips.length?POST_PLATS.map(p=>{const n=S.clips.filter(c=>c.posts?.[p.k]?.posted).length;return `<div class="bar"><span>${esc(p.n)}</span><span class="t"><i style="width:${n/S.clips.length*100}%;background:${p.c}"></i></span><b>${n}/${S.clips.length}</b></div>`}).join('')+'<p class="note">จำนวนคลิปที่ลงแล้วในแต่ละแพลตฟอร์ม</p>':'<p class="note">ยังไม่มีคลิป</p>';
+}
+
+/* ---------- clips ---------- */
+function renderClips(){
+  const f=$('#c-f');if(f.options.length===1)f.insertAdjacentHTML('beforeend',POST_PLATS.map(p=>`<option value="not-${p.k}">ยังไม่ลง ${esc(p.n)}</option>`).join(''));
+  const q=$('#c-q').value.trim().toLowerCase(), fv=f.value;
+  let list=[...S.clips].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.updatedAt||0)-(a.updatedAt||0));
+  if(q)list=list.filter(c=>[c.title,c.category,c.note].join(' ').toLowerCase().includes(q));
+  if(fv)list=list.filter(c=>!c.posts?.[fv.slice(4)]?.posted);
+  const incBy={};S.income.forEach(r=>{if(r.clipId)incBy[r.clipId]=(incBy[r.clipId]||0)+amt(r)});
+  $('#cliplist').innerHTML=list.length?list.map(c=>{
+    const drive=safeUrl(c.driveUrl);
+    const prods=(c.productIds||[]).map(id=>S.products.find(p=>p.id===id)).filter(Boolean);
+    return `<div class="item" data-id="${esc(c.id)}"><div class="h"><div><div class="ti">${esc(c.title||'(ไม่มีชื่อ)')}</div><div class="meta">${esc(dLabel(c.date))}${c.category?' · '+esc(c.category):''}${incBy[c.id]?' · ทำเงินแล้ว '+esc(baht(incBy[c.id])):''}</div></div>${drive?`<a class="btn" href="${esc(drive)}" target="_blank" rel="noopener">เปิดคลิปใน Drive</a>`:''}</div>
+    <div class="chips">${POST_PLATS.map(p=>{const po=c.posts?.[p.k];const u=safeUrl(po?.url);return po?.posted?(u?`<a class="chip on" style="background:${p.c}" href="${esc(u)}" target="_blank" rel="noopener">✓ ${esc(p.n)}</a>`:`<span class="chip on" style="background:${p.c}">✓ ${esc(p.n)}</span>`):`<span class="chip">${esc(p.n)}</span>`}).join('')}</div>
+    ${prods.length?`<div class="meta" style="margin-top:8px">สินค้า: ${prods.map(p=>esc(p.name)).join(', ')}</div>`:''}
+    ${c.note?`<div class="meta" style="margin-top:4px">${esc(c.note)}</div>`:''}
+    <div class="acts"><button class="sm" data-act="edit-clip">แก้ไข</button>${['youtube','shopee','lazada','tiktok'].filter(k=>c.captions?.[k]).map(k=>`<button class="sm" data-act="copy" data-k="${k}">คัดลอกแคปชัน ${esc(PN[k].n)}</button>`).join('')}<button class="sm del" data-act="del-clip">ลบ</button></div></div>`}).join('')
+    :`<div class="empty">${S.clips.length?'ไม่พบคลิปที่ตรงกับการค้นหา':'ยังไม่มีคลิป กด "+ เพิ่มคลิป" แล้ววางลิงก์ Google Drive ของคลิปแรก'}</div>`;
+}
+
+/* ---------- products ---------- */
+function renderProds(){
+  const q=$('#p-q').value.trim().toLowerCase();
+  let list=[...S.products].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  if(q)list=list.filter(p=>[p.name,p.note].join(' ').toLowerCase().includes(q));
+  const incBy={};S.income.forEach(r=>{if(r.productId)incBy[r.productId]=(incBy[r.productId]||0)+amt(r)});
+  $('#prodlist').innerHTML=list.length?list.map(p=>{
+    const used=S.clips.filter(c=>(c.productIds||[]).includes(p.id)).length;
+    const links=[['shopee',p.shopeeUrl],['lazada',p.lazadaUrl],['tiktok',p.tiktokUrl]].filter(([,u])=>u);
+    return `<div class="item" data-id="${esc(p.id)}"><div class="h"><div><div class="ti">${esc(p.name||'(ไม่มีชื่อ)')}</div><div class="meta">ใช้ใน ${used} คลิป${incBy[p.id]?' · ทำเงินแล้ว '+esc(baht(incBy[p.id])):''}${p.commission?' · ค่าคอม '+esc(p.commission):''}</div></div></div>
+    <div class="acts">${links.map(([k,u])=>{const s=safeUrl(u);return `${s?`<a class="btn sm" style="min-height:36px;padding:4px 10px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center" href="${esc(s)}" target="_blank" rel="noopener">เปิด ${esc(PN[k].n)}</a>`:''}<button class="sm" data-act="copy-link" data-k="${k}">คัดลอกลิงก์ ${esc(PN[k].n)}</button>`}).join('')}</div>
+    ${p.note?`<div class="meta" style="margin-top:6px">${esc(p.note)}</div>`:''}
+    <div class="acts"><button class="sm" data-act="edit-prod">แก้ไข</button><button class="sm del" data-act="del-prod">ลบ</button></div></div>`}).join('')
+    :`<div class="empty">${S.products.length?'ไม่พบสินค้า':'ยังไม่มีสินค้า กด "+ เพิ่มสินค้า" แล้ววางลิงก์ affiliate ของ Shopee และ Lazada'}</div>`;
+}
+
+/* ---------- income ---------- */
+function renderIncome(){
+  fillMonths($('#i-month'),true);
+  const ip=$('#i-plat');if(ip.options.length===1)ip.insertAdjacentHTML('beforeend',PLATS.map(p=>`<option value="${p.k}">${esc(p.n)}</option>`).join(''));
+  const m=$('#i-month').value, pl=ip.value;
+  let list=S.income.filter(r=>(m==='all'||ym(r.date)===m)&&(!pl||r.platform===pl)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.updatedAt||0)-(a.updatedAt||0));
+  const tot=list.reduce((t,r)=>t+amt(r),0);
+  $('#inctable').innerHTML=list.length?`<p><b>รวม ${esc(baht(tot))}</b> <span class="note">จาก ${list.length} รายการ</span></p><table class="stack"><thead><tr><th>วันที่</th><th>แพลตฟอร์ม</th><th class="num">ยอด</th><th>สถานะ</th><th>คลิป / สินค้า</th><th></th></tr></thead><tbody>${list.map(r=>{
+    const c=S.clips.find(x=>x.id===r.clipId),p=S.products.find(x=>x.id===r.productId);const st=r.status||'pending';
+    return `<tr data-id="${esc(r.id)}"><td>${esc(dLabel(r.date))}</td><td>${esc(PN[r.platform]?.n||r.platform||'')}</td><td class="num"><b>${esc(baht(r.amount))}</b></td><td class="st-${esc(st)}">${esc(STATUS[st]||st)}</td><td>${esc([c?.title,p?.name,r.note].filter(Boolean).join(' · '))}</td><td><button class="sm" data-act="edit-inc">แก้ไข</button> <button class="sm del" data-act="del-inc">ลบ</button></td></tr>`}).join('')}</tbody></table>`
+    :'<div class="empty">ยังไม่มีรายได้ในช่วงนี้ กด "+ บันทึกรายได้" เพื่อเพิ่มยอดจากหลังบ้าน</div>';
+}
+
+function render(){renderDash();renderClips();renderProds();renderIncome()}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg'),form=$('#dform');
+let onSubmit=null;
+function openDlg(html,submit){form.innerHTML=html+`<div class="dlg-acts"><button type="button" id="dcancel">ยกเลิก</button><button class="pri" type="submit">บันทึก</button></div>`;onSubmit=submit;$('#dcancel').addEventListener('click',()=>dlg.close());dlg.showModal();const f=form.querySelector('input,select,textarea');if(f)f.focus()}
+form.addEventListener('submit',async e=>{e.preventDefault();if(!onSubmit)return;const ok=await onSubmit(new FormData(form));if(ok!==false)dlg.close()});
+const fv=(fd,k)=>String(fd.get(k)||'').trim();
+
+function openClip(c){
+  c=c||{id:uid(),date:today(),posts:{},captions:{},productIds:[]};
+  openDlg(`<h2>${c.title?'แก้ไขคลิป':'เพิ่มคลิป'}</h2>
+  <div><label for="f-title">ชื่อคลิป</label><input id="f-title" name="title" required value="${esc(c.title)}" placeholder="เช่น ที่เก็บสายไฟติดโต๊ะ"></div>
+  <div><label for="f-drive">ลิงก์ Google Drive ของคลิป</label><input id="f-drive" name="driveUrl" type="url" value="${esc(c.driveUrl)}" placeholder="https://drive.google.com/…"></div>
+  <div class="row2"><div><label for="f-date">วันที่ทำคลิป</label><input id="f-date" name="date" type="date" value="${esc(c.date)}"></div><div><label for="f-cat">หมวด</label><input id="f-cat" name="category" value="${esc(c.category)}" placeholder="เช่น ห้องครัว" list="cats"></div></div>
+  <datalist id="cats">${[...new Set(S.clips.map(x=>x.category).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  <fieldset><legend>สินค้าในคลิป</legend>${S.products.length?`<div class="checks">${S.products.map(p=>`<label><input type="checkbox" name="prod" value="${esc(p.id)}" ${(c.productIds||[]).includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}</div>`:'<p class="note">ยังไม่มีสินค้า เพิ่มได้ที่แท็บ "ลิงก์สินค้า"</p>'}</fieldset>
+  <fieldset><legend>ลงแพลตฟอร์มแล้ว</legend>${POST_PLATS.map(p=>{const po=c.posts?.[p.k]||{};return `<div class="row2"><div class="checks"><label><input type="checkbox" name="posted-${p.k}" ${po.posted?'checked':''}>${esc(p.n)}</label></div><input name="url-${p.k}" type="url" value="${esc(po.url)}" placeholder="ลิงก์โพสต์ ${esc(p.n)} (ถ้ามี)" aria-label="ลิงก์โพสต์ ${esc(p.n)}"></div>`}).join('')}</fieldset>
+  <fieldset><legend>แคปชันแยกแพลตฟอร์ม</legend>${['youtube','shopee','lazada','tiktok'].map(k=>`<div><label for="cap-${k}">${esc(PN[k].n)}</label><textarea id="cap-${k}" name="cap-${k}">${esc(c.captions?.[k])}</textarea></div>`).join('')}</fieldset>
+  <div><label for="f-note">โน้ต</label><textarea id="f-note" name="note">${esc(c.note)}</textarea></div>`,
+  fd=>{const posts={};POST_PLATS.forEach(p=>{posts[p.k]={posted:fd.get('posted-'+p.k)==='on',url:fv(fd,'url-'+p.k)}});
+    const captions={};['youtube','shopee','lazada','tiktok'].forEach(k=>captions[k]=fv(fd,'cap-'+k));
+    return save('clips',{...c,title:fv(fd,'title'),driveUrl:fv(fd,'driveUrl'),date:fv(fd,'date')||today(),category:fv(fd,'category'),note:fv(fd,'note'),productIds:fd.getAll('prod').map(String),posts,captions}).then(ok=>{if(ok)toast('บันทึกคลิปแล้ว');return ok})});
+}
+function openProd(p){
+  p=p||{id:uid()};
+  openDlg(`<h2>${p.name?'แก้ไขสินค้า':'เพิ่มสินค้า'}</h2>
+  <div><label for="f-name">ชื่อสินค้า</label><input id="f-name" name="name" required value="${esc(p.name)}" placeholder="เช่น กล่องเก็บของใต้เตียง"></div>
+  <div><label for="f-sh">ลิงก์ affiliate Shopee</label><input id="f-sh" name="shopeeUrl" type="url" value="${esc(p.shopeeUrl)}" placeholder="https://s.shopee.co.th/…"></div>
+  <div><label for="f-lz">ลิงก์ affiliate Lazada</label><input id="f-lz" name="lazadaUrl" type="url" value="${esc(p.lazadaUrl)}" placeholder="https://s.lazada.co.th/…"></div>
+  <div><label for="f-tt">ลิงก์ TikTok Shop (เผื่ออนาคต)</label><input id="f-tt" name="tiktokUrl" type="url" value="${esc(p.tiktokUrl)}" placeholder="https://…"></div>
+  <div><label for="f-com">ค่าคอมมิชชัน</label><input id="f-com" name="commission" value="${esc(p.commission)}" placeholder="เช่น 8% หรือ ฿12 ต่อชิ้น"></div>
+  <div><label for="f-pn">โน้ต</label><textarea id="f-pn" name="note">${esc(p.note)}</textarea></div>`,
+  fd=>save('products',{...p,name:fv(fd,'name'),shopeeUrl:fv(fd,'shopeeUrl'),lazadaUrl:fv(fd,'lazadaUrl'),tiktokUrl:fv(fd,'tiktokUrl'),commission:fv(fd,'commission'),note:fv(fd,'note')}).then(ok=>{if(ok)toast('บันทึกสินค้าแล้ว');return ok}));
+}
+function openInc(r){
+  r=r||{id:uid(),date:today(),status:'pending',platform:'shopee'};
+  const clips=[...S.clips].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  openDlg(`<h2>${r.amount!=null?'แก้ไขรายได้':'บันทึกรายได้'}</h2>
+  <div class="row2"><div><label for="f-d">วันที่</label><input id="f-d" name="date" type="date" required value="${esc(r.date)}"></div>
+  <div><label for="f-pl">แพลตฟอร์ม</label><select id="f-pl" name="platform">${PLATS.map(p=>`<option value="${p.k}" ${r.platform===p.k?'selected':''}>${esc(p.n)}</option>`).join('')}</select></div></div>
+  <div class="row2"><div><label for="f-a">ยอด (บาท)</label><input id="f-a" name="amount" type="number" step="0.01" min="0" inputmode="decimal" required value="${esc(r.amount)}"></div>
+  <div><label for="f-s">สถานะ</label><select id="f-s" name="status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${(r.status||'pending')===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div></div>
+  <div><label for="f-c">มาจากคลิป (ถ้ารู้)</label><select id="f-c" name="clipId"><option value="">ไม่ระบุ</option>${clips.map(c=>`<option value="${esc(c.id)}" ${r.clipId===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select></div>
+  <div><label for="f-p">สินค้า (ถ้ารู้)</label><select id="f-p" name="productId"><option value="">ไม่ระบุ</option>${S.products.map(p=>`<option value="${esc(p.id)}" ${r.productId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div><label for="f-in">โน้ต</label><input id="f-in" name="note" value="${esc(r.note)}" placeholder="เช่น ยอดสัปดาห์ที่ 2 จากหลังบ้าน"></div>`,
+  fd=>save('income',{...r,date:fv(fd,'date'),platform:fv(fd,'platform'),amount:+fv(fd,'amount')||0,status:fv(fd,'status'),clipId:fv(fd,'clipId'),productId:fv(fd,'productId'),note:fv(fd,'note')}).then(ok=>{if(ok)toast('บันทึกรายได้แล้ว');return ok}));
+}
+function openGoal(){
+  openDlg(`<h2>ตั้งเป้ารายได้ต่อเดือน</h2><div><label for="f-g">เป้า (บาท)</label><input id="f-g" name="goal" type="number" min="0" step="100" inputmode="numeric" value="${esc(S.settings.goal)}"></div>`,
+  async fd=>{if(!db)return false;try{await db.doc('settings/main').set({goal:+fv(fd,'goal')||0});toast('ตั้งเป้าแล้ว');return true}catch(e){console.error(e);toast('บันทึกไม่สำเร็จ');return false}});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const n=e.target.closest('[data-new]');if(n){({clip:openClip,product:openProd,income:openInc})[n.dataset.new]();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const id=b.closest('[data-id]')?.dataset.id, a=b.dataset.act;
+  const c=S.clips.find(x=>x.id===id),p=S.products.find(x=>x.id===id),r=S.income.find(x=>x.id===id);
+  if(a==='edit-clip')openClip(c);
+  else if(a==='edit-prod')openProd(p);
+  else if(a==='edit-inc')openInc(r);
+  else if(a==='del-clip')remove('clips',c);
+  else if(a==='del-prod')remove('products',p);
+  else if(a==='del-inc')remove('income',r);
+  else if(a==='copy'||a==='copy-link'){const k=b.dataset.k;const t=a==='copy'?c?.captions?.[k]:p?.[k+'Url'];
+    try{await navigator.clipboard.writeText(t||'');toast('คัดลอกแล้ว')}catch(err){toast('คัดลอกไม่ได้ ลองกดค้างที่ข้อความแทน')}}
+});
+['#c-q','#c-f'].forEach(s=>$(s).addEventListener('input',renderClips));
+$('#p-q').addEventListener('input',renderProds);
+['#i-month','#i-plat'].forEach(s=>$(s).addEventListener('change',renderIncome));
+$('#d-month').addEventListener('change',renderDash);
+
+/* ---------- YouTube (via your own Cloudflare Worker; secrets stay on the Worker) ---------- */
+const YTK='affiliatesum.yt';
+const ytCfg=()=>{try{return JSON.parse(localStorage.getItem(YTK))||{}}catch(e){return {}}};
+const YT={data:null,err:'',loading:false};
+const num=n=>n==null?'ซ่อนอยู่':Math.round(n).toLocaleString('th-TH');
+async function loadYT(fresh){
+  const c=ytCfg();if(!c.url||!c.key){renderYT();return}
+  YT.loading=true;YT.err='';renderYT();
+  try{const r=await fetch(c.url.replace(/\/+$/,'')+'/api/youtube?days=28'+(fresh?'&fresh=1':''),{headers:{'x-dash-key':c.key}});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){YT.err=j.error==='bad_key'?'รหัส key ไม่ตรงกับที่ตั้งใน Worker':j.error==='not_connected'||j.error==='reconnect'?'need_connect':(j.message||'HTTP '+r.status);YT.data=null}
+    else YT.data=j}
+  catch(e){console.error(e);YT.err='ติดต่อ Worker ไม่ได้ เช็กลิงก์ Worker อีกครั้ง'}
+  YT.loading=false;renderYT();
+}
+function renderYT(){
+  const el=$('#yt');if(!el)return;const c=ytCfg(),d=YT.data;
+  const setBtn='<button class="sm" data-yt="setup">ตั้งค่า</button>';
+  if(!c.url||!c.key){el.innerHTML=`<div class="hd"><h2>YouTube</h2>${setBtn}</div><p class="note">ยังไม่ได้เชื่อมช่อง YouTube ทำตามคู่มือใน README ของ repo (หัวข้อ "เชื่อม YouTube") แล้วกด "ตั้งค่า" เพื่อใส่ลิงก์ Worker กับรหัส key</p>`;return}
+  if(YT.err==='need_connect'){el.innerHTML=`<div class="hd"><h2>YouTube</h2><span>${setBtn}</span></div><p>Worker พร้อมแล้ว แต่ยังไม่ได้อนุญาตให้อ่านข้อมูลช่อง (หรือสิทธิ์หมดอายุ)</p><div class="acts"><button class="pri" data-yt="connect">เชื่อมต่อช่อง YouTube</button><button class="sm" data-yt="refresh">ลองใหม่</button></div>`;return}
+  if(!d){el.innerHTML=`<div class="hd"><h2>YouTube</h2><span>${setBtn}</span></div><p class="note">${YT.loading?'กำลังโหลดข้อมูล YouTube…':esc(YT.err||'')}</p>${YT.loading?'':'<div class="acts"><button class="sm" data-yt="refresh">ลองใหม่</button></div>'}`;return}
+  const t=d.totals,mx=Math.max(1,...d.daily.map(r=>r.views));
+  const dl=s=>{const [y,m,dd]=s.split('-');return +dd+'/'+ +m};
+  el.innerHTML=`<div class="hd"><h2>${d.channel.thumbnail?`<img src="${esc(safeUrl(d.channel.thumbnail))}" alt="">`:''}YouTube · ${esc(d.channel.title)}</h2>
+    <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-yt="refresh">${YT.loading?'กำลังโหลด…':'รีเฟรช'}</button>${setBtn}</span></div>
+  <div class="nums">
+    <div><span class="note">ยอดวิว ${d.range.days} วัน</span><b>${num(t.views)}</b></div>
+    <div><span class="note">ผู้ติดตาม</span><b>${num(d.channel.subscribers)}</b><span class="note">${t.subs>=0?'+':''}${num(t.subs)} ใน ${d.range.days} วัน</span></div>
+    <div><span class="note">เวลาดู (ชั่วโมง)</span><b>${num(t.minutes/60)}</b></div>
+    <div><span class="note">รายได้ YouTube ${d.range.days} วัน</span><b>${t.revenue==null?'–':esc(baht(t.revenue))}</b></div>
+  </div>
+  <div class="days" aria-label="ยอดวิวรายวัน">${d.daily.map(r=>`<i style="height:${r.views/mx*100}%" title="${esc(dl(r.day)+': '+num(r.views)+' วิว')}"></i>`).join('')}</div>
+  ${d.daily.length?`<div class="dl"><span>${esc(dl(d.daily[0].day))}</span><span>ยอดวิวรายวัน</span><span>${esc(dl(d.daily[d.daily.length-1].day))}</span></div>`:'<p class="note">ยังไม่มียอดวิวในช่วงนี้</p>'}
+  ${d.top?.length?`<h3 style="font-size:16px;margin:16px 0 4px">คลิปยอดวิวสูงสุด ${d.range.days} วัน</h3>`+d.top.map(v=>`<div class="bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(v.title)}"><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></span><span class="t"><i style="width:${v.views/d.top[0].views*100}%;background:var(--youtube)"></i></span><b>${num(v.views)}</b></div>`).join(''):''}
+  <p class="note">${d.revenueNote?esc(d.revenueNote)+' · ':''}ข้อมูล YouTube ช้ากว่าจริงราว 1–2 วัน · อัปเดต ${esc(new Date(d.fetchedAt).toLocaleString('th-TH'))}</p>`;
+}
+function openYTSetup(){const c=ytCfg();
+  openDlg(`<h2>ตั้งค่า YouTube</h2><p class="note">ใส่ลิงก์ Worker และรหัส key ที่ตั้งไว้ใน Cloudflare (ดูขั้นตอนใน README) ค่าทั้งสองเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+  <div><label for="f-yu">ลิงก์ Worker</label><input id="f-yu" name="url" type="url" placeholder="https://affiliatesum-youtube.xxx.workers.dev" value="${esc(c.url)}"></div>
+  <div><label for="f-yk">รหัส key (DASH_KEY)</label><input id="f-yk" name="key" type="password" autocomplete="off" value="${esc(c.key)}"></div>`,
+  async fd=>{const url=fv(fd,'url').trim(),key=fv(fd,'key').trim();
+    if(url&&!/^https:\/\//i.test(url)){toast('ลิงก์ต้องขึ้นต้นด้วย https://');return false}
+    if(url&&key)localStorage.setItem(YTK,JSON.stringify({url,key}));else localStorage.removeItem(YTK);
+    YT.data=null;YT.err='';loadYT(false);return true});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const a=b.dataset.yt;
+  if(a==='setup')openYTSetup();
+  else if(a==='refresh')loadYT(true);
+  else if(a==='connect'){const c=ytCfg();window.open(c.url.replace(/\/+$/,'')+'/auth/start?key='+encodeURIComponent(c.key),'_blank','noopener')}});
+addEventListener('focus',()=>{if(YT.err==='need_connect')loadYT(true)});
+loadYT(false);
+
+/* ---------- local fallback: same API as the claude.ai db, stored in localStorage ---------- */
+function localDb(){
+  const KEY='affiliatesum.v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  let data=load();const subs=new Set();
+  const notify=()=>subs.forEach(f=>f());
+  const persist=()=>{localStorage.setItem(KEY,JSON.stringify(data));notify()};
+  window.addEventListener('storage',e=>{if(e.key===KEY){data=load();notify()}});
+  const split=path=>{const i=path.indexOf('/');return [path.slice(0,i),path.slice(i+1)]};
+  const watch=(fn,cb)=>{const f=()=>{try{cb(fn())}catch(e){console.error(e)}};subs.add(f);setTimeout(f,0);return()=>subs.delete(f)};
+  return {
+    doc(path){const [c,id]=split(path);return {
+      set:async v=>{(data[c]??={})[id]=JSON.parse(JSON.stringify(v));persist()},
+      delete:async()=>{if(data[c])delete data[c][id];persist()},
+      onSnapshot:cb=>watch(()=>{const v=data[c]?.[id];return {id,exists:!!v,data:()=>({...v})}},cb)}},
+    collection(c){return {onSnapshot:cb=>watch(()=>({docs:Object.entries(data[c]||{}).map(([id,v])=>({id,data:()=>({...v})}))}),cb)}},
+    exportAll:()=>JSON.stringify({app:'affiliatesum',version:1,exportedAt:new Date().toISOString(),data},null,2),
+    importAll(text){const j=JSON.parse(text);const d=j&&j.data;if(!d||typeof d!=='object')throw new Error('bad file');data=d;persist()}
+  };
+}
+$('#bk-out').addEventListener('click',()=>{if(!db?.exportAll)return;const b=new Blob([db.exportAll()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='affiliatesum-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('#bk-in').addEventListener('click',()=>$('#bk-file').click());
+$('#bk-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!db?.importAll)return;
+  try{db.importAll(await f.text());toast('กู้คืนข้อมูลแล้ว')}catch(err){console.error(err);toast('ไฟล์ไม่ถูกต้อง')}});
+
+route();render();
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){
+    try{db=localDb()}catch(e){db=null}
+    if(!db){$('#sync').textContent='เบราว์เซอร์นี้เก็บข้อมูลไม่ได้';return}
+    $('#offline').hidden=false;subscribe();$('#sync').textContent='เก็บข้อมูลในเครื่องนี้';return
+  }
+  subscribe();
+})();
+}
+</script>
+</body>
+</html>

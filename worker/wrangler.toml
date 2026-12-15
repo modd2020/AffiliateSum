@@ -1,0 +1,12 @@
+# Optional: only needed if you deploy with the wrangler CLI instead of the Cloudflare dashboard.
+name = "affiliatesum-youtube"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "YT"
+id = "PUT_YOUR_KV_NAMESPACE_ID_HERE"
+
+# Secrets are set with: npx wrangler secret put GOOGLE_CLIENT_ID  (and GOOGLE_CLIENT_SECRET, DASH_KEY)
+# [vars]
+# ALLOWED_ORIGINS = "https://modd2020.github.io"

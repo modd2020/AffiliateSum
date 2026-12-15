@@ -23,7 +23,7 @@
 
 1. เข้า repo นี้บน GitHub > **Settings** > **Pages**
 2. ตรง *Build and deployment* เลือก Source = **Deploy from a branch**, Branch = **main**, โฟลเดอร์ **/ (root)** แล้วกด **Save**
-3. รอ 1–2 นาที จะได้ลิงก์ประมาณ `https://modd2020.github.io/affiliatesum/`
+3. รอ 1–2 นาที จะได้ลิงก์ประมาณ `https://modd2020.github.io/AffiliateSum/`
 
 > หมายเหตุ: GitHub Pages ฟรีต้องใช้ repo แบบ **Public** (โค้ดเห็นได้ แต่ข้อมูลรายได้ไม่อยู่ในโค้ด เพราะเก็บในเบราว์เซอร์ของคุณเอง)
 > ถ้าอยากให้ repo เป็น Private ใช้ [Cloudflare Pages](https://pages.cloudflare.com/) หรือ [Netlify](https://www.netlify.com/) แทนได้ฟรี โดยเชื่อมกับ repo นี้ ไม่ต้องตั้งค่า build (ปล่อยว่าง) และให้ output เป็นโฟลเดอร์ราก
